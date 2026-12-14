@@ -1,7 +1,5 @@
 <?php
 // AJOUTER OU MODIFIER UNE RECETTE
-//   editer-recette.php       → nouvelle recette
-//   editer-recette.php?id=3  → modifier la recette n°3 (seulement si c'est la mienne)
 require "outils.php";
 exigerConnexion();
 
