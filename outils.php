@@ -1,4 +1,3 @@
-
 <?php
 // Fichier commun utilisé sur les différentes pages du site.
 // Je le charge avec require "outils.php" quand j'en ai besoin.
