@@ -113,7 +113,7 @@ function afficherBas()
 </main>
 
 <footer class="pied">
-    <img src="images/logo-manghja-clair.png" alt="MANGHJA !">
+    <img src="images/Logo-clair.png" alt="MANGHJA !">
     <p>« Manghja » veut dire « mange » en corse. Projet L3 Informatique — <?php echo date("Y"); ?></p>
 </footer>
 
