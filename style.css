@@ -1,0 +1,343 @@
+/* =========================================================
+   MANGHJA ! — toute la mise en forme du site
+   Pour changer une couleur partout : modifie la partie 1.
+   ========================================================= */
+
+
+/* ===== 1. Les couleurs et polices (celles du logo) ===== */
+:root {
+    --creme: #FDF7E7;
+    --noir: #141F17;
+    --orange: #E34E1A;
+    --gris: #5B6157;
+}
+
+
+/* ===== 2. La base de toutes les pages ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background-color: var(--creme);
+    color: var(--noir);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.3rem; }
+
+a {
+    color: var(--orange);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Bloc centré au milieu de la page, utilisé partout */
+.centre {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+
+/* ===== 3. L'en-tête (logo + menu) ===== */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: white;
+    border-bottom: 2px solid var(--noir);
+}
+
+.entete img {
+    height: 44px;
+    display: block;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.menu a {
+    color: var(--noir);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* ===== 4. Les boutons ===== */
+.bouton,
+button {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--orange);
+    border-radius: 10px;
+    background-color: var(--orange);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.menu a.bouton {
+    color: white;
+}
+
+/* Bouton blanc avec bordure (Modifier, Supprimer…) */
+.bouton-clair {
+    background-color: white;
+    color: var(--orange);
+}
+
+
+/* ===== 5. Page d'accueil ===== */
+.accueil {
+    text-align: center;
+    padding: 4rem 1.5rem;
+}
+
+.accueil h1 {
+    font-size: 3.5rem;
+    margin: 0 0 1rem;
+}
+
+/* Le mot "mange" en orange dans le titre */
+.orange {
+    color: var(--orange);
+}
+
+/* Barre de recherche */
+.recherche {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 550px;
+    margin: 1.5rem auto 0;
+}
+
+.recherche input {
+    flex: 1;
+}
+
+/* Les 4 grosses tuiles de catégories */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.categories a {
+    padding: 2rem 1rem;
+    border-radius: 14px;
+    background-color: var(--noir);
+    color: white;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+}
+
+.categories a:nth-child(odd) {
+    background-color: var(--orange);
+}
+
+
+/* ===== 6. Les cartes de recettes (accueil, liste, compte) ===== */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.carte {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.carte img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;      /* la photo remplit la case sans être déformée */
+    display: block;
+}
+
+.carte h3,
+.carte p {
+    margin: 0.8rem 1rem;
+}
+
+.carte h3 a {
+    color: var(--noir);
+    text-decoration: none;
+}
+
+/* Petite étiquette de catégorie */
+.etiquette {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* Les filtres de catégorie sur la liste des recettes */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+
+/* ===== 7. La page d'une recette ===== */
+.recette-haut {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.recette-haut img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+/* Préparation, cuisson, difficulté, personnes */
+.infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.infos strong {
+    display: block;
+    color: var(--orange);
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Ingrédients à gauche, étapes à droite */
+.recette-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+.avis {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: white;
+    border-radius: 14px;
+}
+
+
+/* ===== 8. Les formulaires ===== */
+.formulaire {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 14px;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--gris);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Les cases à cocher et les boutons radio gardent leur taille normale */
+input[type="radio"] {
+    width: auto;
+}
+
+.formulaire button {
+    margin-top: 1.5rem;
+}
+
+/* Une ligne d'ingrédient : quantité, unité, nom */
+.ligne-ingredient {
+    display: grid;
+    grid-template-columns: 1fr 1fr 3fr;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Page compte : connexion et inscription côte à côte */
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.erreurs {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background-color: #FBE2D8;
+    color: #9B2C0B;
+}
+
+
+/* ===== 9. Le pied de page ===== */
+.pied {
+    margin-top: 3rem;
+    padding: 2rem 1.5rem;
+    background-color: var(--noir);
+    color: white;
+    text-align: center;
+}
+
+.pied img {
+    height: 50px;
+}
+
+
+/* ===== 10. Sur téléphone (écran de moins de 800 pixels) ===== */
+@media (max-width: 800px) {
+    h1, .accueil h1 { font-size: 2.2rem; }
+
+    .categories { grid-template-columns: 1fr 1fr; }
+
+    .grille,
+    .recette-haut,
+    .recette-colonnes,
+    .deux-colonnes { grid-template-columns: 1fr; }
+}

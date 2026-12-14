@@ -1,0 +1,10 @@
+# Photos envoyées par les utilisateurs : ce sont des données, pas du code.
+# On garde seulement .gitkeep (pour que le dossier existe) et .htaccess (sécurité).
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Fichiers créés automatiquement par macOS et les éditeurs
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+# Sécurité : aucun script PHP ne doit pouvoir s'exécuter dans le dossier des photos envoyées.
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Image affichée tant qu'une recette n'a pas encore sa vraie photo -->
+  <rect width="800" height="600" fill="#F2E6CF"/>
+  <circle cx="400" cy="270" r="120" fill="#FDF7E7" stroke="#141F17" stroke-width="8"/>
+  <circle cx="400" cy="270" r="80" fill="none" stroke="#E34E1A" stroke-width="4" stroke-dasharray="10 12"/>
+  <text x="400" y="465" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="46" letter-spacing="2" fill="#141F17">PHOTO À VENIR</text>
+</svg>
