@@ -1,9 +1,3 @@
--- =========================================================
--- MANGHJA ! — Création de la base de données
--- À importer dans phpMyAdmin (onglet "Importer").
--- Attention : ce script efface puis recrée toutes les tables.
--- =========================================================
-
 SET NAMES utf8mb4;   -- les textes du script sont en UTF-8 (accents)
 
 CREATE DATABASE IF NOT EXISTS manghja CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
