@@ -3,7 +3,6 @@ SET NAMES utf8mb4;   -- les textes du script sont en UTF-8 (accents)
 CREATE DATABASE IF NOT EXISTS manghja CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE manghja;
 
--- On supprime d'abord les tables qui dépendent des autres
 DROP TABLE IF EXISTS avis;
 DROP TABLE IF EXISTS favoris;
 DROP TABLE IF EXISTS etapes;
