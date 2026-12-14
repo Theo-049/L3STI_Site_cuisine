@@ -1,12 +1,14 @@
+
 <?php
-// OUTILS COMMUNS : chargé en haut de chaque page avec  require "outils.php";
+// Fichier commun utilisé sur les différentes pages du site.
+// Je le charge avec require "outils.php" quand j'en ai besoin.
 
 
-// ===== 1. La session : se souvenir du visiteur d'une page à l'autre =====
+// ===== 1. On démarre la session pour garder les infos du visiteur =====
 session_start();
 
 
-// ===== 2. La connexion à MySQL (réglages de XAMPP : "root", sans mot de passe) =====
+// ===== 2. Connexion à la base de données (avec les réglages XAMPP) =====
 try {
     $pdo = new PDO("mysql:host=127.0.0.1;dbname=manghja;charset=utf8mb4", "root", "");
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -16,21 +18,21 @@ try {
 }
 
 
-// ===== 3. Petites fonctions =====
+// ===== 3. Quelques fonctions que je réutilise sur le site =====
 
-// Protège un texte avant de l'afficher (empêche d'injecter du HTML ou du JavaScript)
+// Pour éviter qu'un texte saisi par un membre soit interprété comme du code HTML
 function securiser($texte)
 {
     return htmlspecialchars($texte ?? "");
 }
 
-// Le visiteur est-il connecté ?
+// Vérifie si le visiteur est connecté
 function estConnecte()
 {
     return isset($_SESSION["utilisateur_id"]);
 }
 
-// Page réservée aux membres : sinon, direction la page de connexion
+// Si le membre n'est pas connecté, on le renvoie vers la page du compte
 function exigerConnexion()
 {
     if (!estConnecte()) {
@@ -39,7 +41,7 @@ function exigerConnexion()
     }
 }
 
-// 90 → "1 h 30" ; 45 → "45 min"
+// Convertit les minutes en un format plus lisible (ex : 90 → "1 h 30")
 function afficherDuree($minutes)
 {
     if ($minutes === null) {
@@ -48,15 +50,15 @@ function afficherDuree($minutes)
     if ($minutes < 60) {
         return $minutes . " min";
     }
-    $heures = intdiv($minutes, 60);   // 90 / 60 = 1
-    $reste  = $minutes % 60;          // il reste 30
+    $heures = intdiv($minutes, 60);   // Je récupère le nombre d'heures
+    $reste  = $minutes % 60;          // Et les minutes restantes
     if ($reste === 0) {
         return $heures . " h";
     }
     return $heures . " h " . str_pad($reste, 2, "0", STR_PAD_LEFT);
 }
 
-// 2.50 → "2,5" ; 200.00 → "200"
+// Évite d'afficher les quantités avec des zéros inutiles après la virgule
 function afficherQuantite($quantite)
 {
     if ($quantite === null || $quantite === "") {
@@ -65,7 +67,7 @@ function afficherQuantite($quantite)
     return str_replace(".", ",", (string) (float) $quantite);
 }
 
-// Efface une photo envoyée par un membre (seulement celles du dossier uploads/)
+// Supprime une photo envoyée par un membre, uniquement si elle se trouve dans uploads/
 function supprimerPhoto($photo)
 {
     if (str_starts_with($photo, "uploads/") && file_exists($photo)) {
@@ -74,9 +76,9 @@ function supprimerPhoto($photo)
 }
 
 
-// ===== 4. Morceaux de HTML réutilisés =====
+// ===== 4. Les parties de page que je réutilise =====
 
-// Le haut de chaque page : logo et menu
+// En-tête commun : logo, menu et début du contenu
 function afficherHaut($titre)
 {
     ?>
@@ -106,7 +108,7 @@ function afficherHaut($titre)
     <?php
 }
 
-// Le bas de chaque page
+// Pied de page, identique sur toutes les pages
 function afficherBas()
 {
     ?>
@@ -123,7 +125,7 @@ function afficherBas()
     <?php
 }
 
-// Une carte de recette (photo, catégorie, titre), utilisée dans toutes les listes
+// Affiche une recette sous forme de carte dans les listes
 function afficherCarte($recette)
 {
     ?>
@@ -137,7 +139,7 @@ function afficherCarte($recette)
     <?php
 }
 
-// Les erreurs d'un formulaire (rien si la liste est vide)
+// Affiche les messages d'erreur du formulaire s'il y en a
 function afficherErreurs($erreurs)
 {
     foreach ($erreurs as $erreur) {
