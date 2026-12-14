@@ -147,3 +147,40 @@ INSERT INTO ingredients (recette_id, nom) VALUES
 (6, 'Pecorino romano'),
 (6, 'Poivre noir'),
 (1, 'Veau');
+
+-- Recette ajoutée ensuite : osso buco
+INSERT INTO recettes (id, titre, description, photo, temps_preparation, temps_cuisson, difficulte, personnes, categorie_id, utilisateur_id) VALUES
+(7, 'Osso buco de veau à l''italienne',
+    'Un grand classique de la cuisine italienne : de belles tranches de jarret de veau mijotées lentement dans une sauce au vin blanc, aux tomates et aux petits légumes. La viande devient extrêmement tendre et la sauce riche en saveurs. À servir avec un risotto crémeux, des pâtes fraîches ou une bonne purée maison.',
+    'images/osso-buco.jpg', 25, 120, 'Moyen', 4, 2, 1);
+
+INSERT INTO ingredients (recette_id, quantite, unite, nom) VALUES
+(7, 4, 'Tranches', 'Jarret de veau avec os'),
+(7, 2, 'Pièces', 'Carottes'),
+(7, 2, 'Branches', 'Céleri'),
+(7, 1, 'Pièce', 'Oignon'),
+(7, 2, 'Gousses', 'Ail'),
+(7, 400, 'g', 'Tomates concassées'),
+(7, 20, 'cl', 'Vin blanc sec'),
+(7, 25, 'cl', 'Bouillon de veau'),
+(7, 2, 'C. à soupe', 'Farine'),
+(7, 3, 'C. à soupe', 'Huile d''olive'),
+(7, 20, 'g', 'Beurre'),
+(7, 1, 'Feuille', 'Laurier'),
+(7, 1, 'Branche', 'Thym'),
+(7, 1, 'Pincée', 'Sel'),
+(7, 1, 'Pincée', 'Poivre'),
+(7, 1, 'Bouquet', 'Persil Frais'),
+(7, 1, 'Pièce', 'Citron non traité');
+
+INSERT INTO etapes (recette_id, numero, texte) VALUES
+(7, 1, 'Éplucher les carottes, l''oignon et l''ail. Laver le céleri puis couper tous les légumes en petits dés.'),
+(7, 2, 'Fariner légèrement les tranches de jarret de veau des deux côtés et retirer l''excédent de farine.'),
+(7, 3, 'Dans une grande cocotte, faire chauffer l''huile d''olive et le beurre. Faire dorer les morceaux de veau sur chaque face pendant quelques minutes. Réserver la viande.'),
+(7, 4, 'Dans la même cocotte, faire revenir l''oignon, les carottes et le céleri pendant environ 5 minutes. Ajouter l''ail et mélanger.'),
+(7, 5, 'Verser le vin blanc et gratter le fond de la cocotte avec une cuillère en bois pour récupérer tous les sucs de cuisson. Laisser réduire quelques minutes.'),
+(7, 6, 'Ajouter les tomates concassées, le bouillon de veau, le thym et le laurier. Mélanger puis remettre les morceaux de viande dans la cocotte.'),
+(7, 7, 'Couvrir et laisser mijoter à feu doux pendant environ 1 h 45 à 2 h. Retourner délicatement les morceaux de viande de temps en temps et vérifier qu''il reste suffisamment de sauce.'),
+(7, 8, 'Pendant la cuisson, préparer la gremolata : hacher finement le persil et l''ail, puis ajouter le zeste d''un citron. Mélanger.'),
+(7, 9, 'Vérifier que la viande est bien tendre et se détache facilement à la fourchette. Rectifier l''assaisonnement en sel et en poivre si nécessaire.'),
+(7, 10, 'Servir bien chaud avec une généreuse cuillère de sauce et parsemer de gremolata juste avant de déguster.');
