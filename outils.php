@@ -1,13 +1,7 @@
 <?php
-// Fichier commun utilisé sur les différentes pages du site.
-// Je le charge avec require "outils.php" quand j'en ai besoin.
 
-
-// ===== 1. On démarre la session pour garder les infos du visiteur =====
 session_start();
 
-
-// ===== 2. Connexion à la base de données (avec les réglages XAMPP) =====
 try {
     $pdo = new PDO("mysql:host=127.0.0.1;dbname=manghja;charset=utf8mb4", "root", "");
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -15,9 +9,6 @@ try {
 } catch (PDOException $erreur) {
     die("Impossible de se connecter à la base de données. MySQL est-il démarré dans XAMPP ?");
 }
-
-
-// ===== 3. Quelques fonctions que je réutilise sur le site =====
 
 // Pour éviter qu'un texte saisi par un membre soit interprété comme du code HTML
 function securiser($texte)
@@ -49,8 +40,8 @@ function afficherDuree($minutes)
     if ($minutes < 60) {
         return $minutes . " min";
     }
-    $heures = intdiv($minutes, 60);   // Je récupère le nombre d'heures
-    $reste  = $minutes % 60;          // Et les minutes restantes
+    $heures = intdiv($minutes, 60);
+    $reste  = $minutes % 60;
     if ($reste === 0) {
         return $heures . " h";
     }
